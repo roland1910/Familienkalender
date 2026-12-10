@@ -432,6 +432,19 @@ async def ha_notify(service: str, title: str, message: str, url: str) -> None:
 # --- the run ------------------------------------------------------------------
 
 
+def _describe(exc: Exception) -> str:
+    """Short reason for the admin status line.
+
+    The Claude API explains its refusals in plain words ("credit balance is
+    too low") — that is the actionable part, so it is kept (shortened); other
+    exceptions only show their type, never a payload.
+    """
+    message = getattr(exc, "message", None)
+    if isinstance(message, str) and getattr(exc, "status_code", None):
+        return f"Claude-API {exc.status_code}: {_sanitize(message)[:160]}"
+    return type(exc).__name__
+
+
 def _tip_line(match: DartsMatch) -> str:
     return f"{match.player1}{VERSUS}{match.player2} {match.tip_p1}:{match.tip_p2}"
 
@@ -475,7 +488,7 @@ async def run_darts_tips(
             errors.append(str(exc))
         except Exception as exc:
             logger.exception("Darts fixture fetch failed")
-            errors.append(f"Spielplan nicht abrufbar ({type(exc).__name__}).")
+            errors.append(f"Spielplan nicht abrufbar ({_describe(exc)}).")
         else:
             storage.upsert_darts_fixtures(
                 [
@@ -501,7 +514,7 @@ async def run_darts_tips(
             continue
         except Exception as exc:
             logger.exception("Darts analysis failed")
-            errors.append(f"{match.player1}{VERSUS}{match.player2}: {type(exc).__name__}")
+            errors.append(f"{match.player1}{VERSUS}{match.player2}: {_describe(exc)}")
             continue
         storage.set_darts_tip(match.key, tip.sets_p1, tip.sets_p2, tip.summary, now)
 

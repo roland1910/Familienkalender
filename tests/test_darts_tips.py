@@ -258,6 +258,21 @@ class TestRun:
         assert "Spielplan" in darts_tips.get_status(storage)["error"]
 
     @pytest.mark.anyio
+    async def test_an_api_error_message_reaches_the_status(self, storage):
+        _configure(storage)
+
+        class ApiError(Exception):
+            status_code = 400
+            message = "Your credit balance is too low"
+
+        class Broke(FakeAnalyst):
+            async def fixtures_for(self, now):
+                raise ApiError("x")
+
+        await _run(storage, Broke([]), FakeNotifier())
+        assert "credit balance is too low" in darts_tips.get_status(storage)["error"]
+
+    @pytest.mark.anyio
     async def test_a_moved_match_keeps_its_tip(self, storage):
         _configure(storage)
         await _run(storage, FakeAnalyst([_fixture(hours=10)]), FakeNotifier())
