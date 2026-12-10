@@ -73,7 +73,7 @@ SETS_TO_WIN = (3, 4, 5, 6, 7)
 
 KICKTIPP_BASE = "https://www.kicktipp.de/"
 DEFAULT_GROUP = "menzing-spickers"
-DEFAULT_NOTIFY_SERVICE = "notify.iphone"
+DEFAULT_NOTIFY_SERVICE = "notify.mobile_app_iphone"
 _GROUP_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 _SERVICE_RE = re.compile(r"^notify\.[a-z0-9_]+$")
 

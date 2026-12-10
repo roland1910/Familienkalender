@@ -257,7 +257,7 @@ def _route_admin_darts(page: Page, *, run_status: int = 202) -> dict:
     """Stateful mock of the admin endpoints; returns the recorded requests."""
     state = {
         "group": "menzing-spickers",
-        "notify_service": "notify.iphone",
+        "notify_service": "notify.mobile_app_iphone",
         "enabled": False,
         "api_key_set": False,
         "status": {
@@ -322,7 +322,7 @@ class TestDartsAdmin:
     ) -> None:
         _route_admin_darts(page)
         _goto_darts_admin(page, server_url)
-        expect(page.locator("#darts-notify")).to_have_value("notify.iphone")
+        expect(page.locator("#darts-notify")).to_have_value("notify.mobile_app_iphone")
         expect(page.locator("#darts-api-key")).to_have_attribute("type", "password")
         expect(page.locator("#darts-api-key")).to_have_value("")
         expect(page.locator("#darts-api-key")).to_have_attribute(
@@ -347,7 +347,7 @@ class TestDartsAdmin:
         expect(page.locator("#darts-message")).to_have_text("Einstellungen gespeichert.")
         assert record["puts"][-1] == {
             "group": "andere-runde",
-            "notify_service": "notify.iphone",
+            "notify_service": "notify.mobile_app_iphone",
             "api_key": secret,
         }
         key = page.locator("#darts-api-key")

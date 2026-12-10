@@ -17,8 +17,8 @@ import {
 
 test("buildSavePayload sends group and push service, trimmed", () => {
   assert.deepEqual(
-    buildSavePayload({ group: " menzing-spickers ", notifyService: " notify.iphone ", apiKey: "" }),
-    { group: "menzing-spickers", notify_service: "notify.iphone" },
+    buildSavePayload({ group: " menzing-spickers ", notifyService: " notify.mobile_app_iphone ", apiKey: "" }),
+    { group: "menzing-spickers", notify_service: "notify.mobile_app_iphone" },
   );
 });
 

@@ -34,7 +34,7 @@ def _configure(storage: Storage, **overrides) -> None:
         storage,
         enabled=overrides.get("enabled", True),
         group=overrides.get("group", "menzing-spickers"),
-        notify_service=overrides.get("notify_service", "notify.iphone"),
+        notify_service=overrides.get("notify_service", "notify.mobile_app_iphone"),
     )
     if overrides.get("api_key", "sk-ant-test") is not None:
         darts_tips.set_api_key(storage, overrides.get("api_key", "sk-ant-test"))
@@ -190,7 +190,7 @@ class TestRun:
         assert [(m.tip_p1, m.tip_p2) for m in matches] == [(3, 1), (3, 1)]
         assert len(notifier.sent) == 1
         service, _title, message, url = notifier.sent[0]
-        assert service == "notify.iphone"
+        assert service == "notify.mobile_app_iphone"
         assert "Luke Littler \N{EN DASH} Christian Kist 3:1" in message
         assert "Gerwyn Price \N{EN DASH} Max Hopp 3:1" in message
         assert url == "https://www.kicktipp.de/menzing-spickers/tippabgabe"
@@ -313,7 +313,7 @@ class TestConfig:
     def test_defaults(self, storage):
         cfg = darts_tips.get_config(storage)
         assert cfg["group"] == "menzing-spickers"
-        assert cfg["notify_service"] == "notify.iphone"
+        assert cfg["notify_service"] == "notify.mobile_app_iphone"
         assert cfg["enabled"] is True
         assert cfg["api_key_set"] is False
 
@@ -452,8 +452,8 @@ class TestNotify:
                 return SimpleNamespace(status_code=200)
 
         monkeypatch.setattr(darts_tips, "create_ha_client", FakeClient)
-        await darts_tips.ha_notify("notify.iphone", "Titel", "Text", "https://www.kicktipp.de/x/")
-        assert captured["path"] == "services/notify/iphone"
+        await darts_tips.ha_notify("notify.mobile_app_iphone", "Titel", "Text", "https://www.kicktipp.de/x/")
+        assert captured["path"] == "services/notify/mobile_app_iphone"
         assert captured["json"]["title"] == "Titel"
         assert captured["json"]["data"]["url"] == "https://www.kicktipp.de/x/"
 
@@ -471,7 +471,7 @@ class TestNotify:
 
         monkeypatch.setattr(darts_tips, "create_ha_client", FakeClient)
         with pytest.raises(DartsError):
-            await darts_tips.ha_notify("notify.iphone", "T", "M", "u")
+            await darts_tips.ha_notify("notify.mobile_app_iphone", "T", "M", "u")
 
 
 class TestApi:
