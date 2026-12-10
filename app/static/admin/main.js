@@ -8,6 +8,7 @@ import { initBirthdaySync, loadBirthdaySync } from "./birthday-sync.js";
 import { initBirthdaysWizard, resetBirthdaysWizard } from "./birthdays-wizard.js";
 import { initBusySync, loadBusySync } from "./busy-sync.js";
 import { initChangelog, loadChangelog } from "./changelog.js";
+import { initDarts, loadDarts } from "./darts.js";
 import { byId, showMessage, withPageError } from "./dom.js";
 import { initFeed, loadFeed } from "./feed.js";
 import { initGoogleWizard, resetGoogleWizard } from "./google-wizard.js";
@@ -83,6 +84,7 @@ function init() {
   initBusySync();
   initMirrorSync();
   initBirthdaySync();
+  initDarts();
   initChangelog();
   initSync();
   // EVERY loader runs at page start, also for the tabs nobody has opened yet.
@@ -101,6 +103,7 @@ function init() {
       loadBusySync(),
       loadMirrorSync(),
       loadBirthdaySync(),
+      loadDarts(),
       loadChangelog(),
     ]);
   });

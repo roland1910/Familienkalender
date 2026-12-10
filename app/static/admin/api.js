@@ -16,7 +16,10 @@ async function request(method, url, body) {
     } catch {
       // keep the generic message
     }
-    throw new Error(detail);
+    // The status lets a caller tell e.g. "already running" (409) apart.
+    const error = new Error(detail);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -200,4 +203,22 @@ export function rescanSlideshow() {
 export function listMediaDirs(path) {
   const query = new URLSearchParams({ path: path ?? "" });
   return request("GET", `api/admin/slideshow/dirs?${query}`);
+}
+
+// Darts tip game (admin-gated). PUT fields are all optional; an api_key is
+// only ever sent, never returned (the payload carries api_key_set instead).
+export function getDarts() {
+  return request("GET", "api/admin/darts");
+}
+
+export function saveDarts(fields) {
+  return request("PUT", "api/admin/darts", fields);
+}
+
+export function runDarts() {
+  return request("POST", "api/admin/darts/run");
+}
+
+export function testDartsPush() {
+  return request("POST", "api/admin/darts/test-push");
 }

@@ -154,6 +154,7 @@ class TestTabShell:
                 "#busy-heading",
                 "#mirror-heading",
                 "#birthday-heading",
+                "#darts-heading",
                 "#changelog-heading",
             ):
                 expect(page.locator(heading)).to_be_visible()

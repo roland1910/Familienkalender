@@ -28,6 +28,7 @@ from app.models import (
     BirthdayBlock,
     BusyBlock,
     CalendarEvent,
+    DartsMatch,
     EventChange,
     GroundwaterStation,
     MirrorEvent,
@@ -155,6 +156,21 @@ CREATE TABLE IF NOT EXISTS groundwater_readings (
     level_m_nn REAL NOT NULL,
     PRIMARY KEY (number, day)
 );
+CREATE TABLE IF NOT EXISTS darts_matches (
+    key TEXT PRIMARY KEY,
+    start TEXT NOT NULL,
+    round_name TEXT NOT NULL,
+    player1 TEXT NOT NULL,
+    player2 TEXT NOT NULL,
+    sets_to_win INTEGER NOT NULL,
+    tip_p1 INTEGER,
+    tip_p2 INTEGER,
+    summary TEXT,
+    analysed_at TEXT,
+    notified_at TEXT,
+    reminded_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_darts_matches_start ON darts_matches(start);
 CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ts TEXT NOT NULL,
@@ -1477,6 +1493,65 @@ class Storage:
                     "DELETE FROM birthday_blocks WHERE target = ?", (target,)
                 )
 
+    # --- darts tip assistant (app/darts_tips.py) -------------------------
+
+    def upsert_darts_fixtures(self, matches: list[DartsMatch]) -> None:
+        """Insert new matches; refresh only the schedule of known ones.
+
+        A known match keeps its tip and its notification stamps — a moved
+        session start must never cost an analysis that was already paid for.
+        """
+        if not matches:
+            return
+        with self._connect() as conn:
+            conn.executemany(
+                "INSERT INTO darts_matches"
+                " (key, start, round_name, player1, player2, sets_to_win)"
+                " VALUES (?, ?, ?, ?, ?, ?)"
+                " ON CONFLICT (key) DO UPDATE SET start = excluded.start,"
+                " round_name = excluded.round_name, sets_to_win = excluded.sets_to_win",
+                [
+                    (
+                        m.key,
+                        m.start.astimezone(UTC).isoformat(),
+                        m.round_name,
+                        m.player1,
+                        m.player2,
+                        m.sets_to_win,
+                    )
+                    for m in matches
+                ],
+            )
+
+    def get_darts_matches(self, since: datetime, until: datetime) -> list[DartsMatch]:
+        """Matches whose session starts in [since, until), earliest first."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM darts_matches WHERE start >= ? AND start < ? ORDER BY start, key",
+                (since.astimezone(UTC).isoformat(), until.astimezone(UTC).isoformat()),
+            ).fetchall()
+        return [_darts_match_from_row(row) for row in rows]
+
+    def set_darts_tip(
+        self, key: str, tip_p1: int, tip_p2: int, summary: str, analysed_at: datetime
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE darts_matches SET tip_p1 = ?, tip_p2 = ?, summary = ?,"
+                " analysed_at = ? WHERE key = ?",
+                (tip_p1, tip_p2, summary, analysed_at.astimezone(UTC).isoformat(), key),
+            )
+
+    def mark_darts_matches(self, column: str, keys: list[str], at: datetime) -> None:
+        """Stamp ``notified_at`` or ``reminded_at`` on the given matches."""
+        if column not in ("notified_at", "reminded_at"):
+            raise ValueError(f"unknown darts column {column!r}")
+        with self._connect() as conn:
+            conn.executemany(
+                f"UPDATE darts_matches SET {column} = ? WHERE key = ?",  # allow-listed
+                [(at.astimezone(UTC).isoformat(), key) for key in keys],
+            )
+
 
 def _row_to_audit_entry(row: sqlite3.Row) -> AuditEntry:
     return AuditEntry(
@@ -1558,3 +1633,23 @@ def _storage_for(db_path: Path) -> Storage:
 def get_storage() -> Storage:
     """Storage for the current DATA_DIR (env is re-read so tests can vary it)."""
     return _storage_for(default_db_path())
+
+def _optional_datetime(value: str | None) -> datetime | None:
+    return datetime.fromisoformat(value) if value else None
+
+
+def _darts_match_from_row(row: sqlite3.Row) -> DartsMatch:
+    return DartsMatch(
+        key=row["key"],
+        start=datetime.fromisoformat(row["start"]),
+        round_name=row["round_name"],
+        player1=row["player1"],
+        player2=row["player2"],
+        sets_to_win=row["sets_to_win"],
+        tip_p1=row["tip_p1"],
+        tip_p2=row["tip_p2"],
+        summary=row["summary"],
+        analysed_at=_optional_datetime(row["analysed_at"]),
+        notified_at=_optional_datetime(row["notified_at"]),
+        reminded_at=_optional_datetime(row["reminded_at"]),
+    )

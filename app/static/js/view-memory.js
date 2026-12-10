@@ -1,6 +1,6 @@
 // Per-device persistence of the UI position in localStorage: the active
 // view (month/week), the displayed period (anchor day) and the mode
-// (calendar/power/weather/groundwater) survive a reload. Kiosk and browser
+// (calendar/power/weather/groundwater/darts) survive a reload. Kiosk and browser
 // each keep their own state — localStorage is per device/browser by design.
 //
 // Robustness rule: localStorage is world-writable from the page origin,
@@ -13,7 +13,7 @@ import { fromISODate, toISODate } from "./dates.js";
 export const STORAGE_KEY = "familienkalender.view-state.v1";
 
 const VIEWS = new Set(["month", "week"]);
-const MODES = new Set(["calendar", "power", "weather", "groundwater"]);
+const MODES = new Set(["calendar", "power", "weather", "groundwater", "darts"]);
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export function serializeViewState({ view, anchor, mode }) {

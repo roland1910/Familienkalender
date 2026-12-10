@@ -410,7 +410,11 @@ body.mode-weather .status-badge,
 body.mode-groundwater .toolbar-nav,
 body.mode-groundwater .view-switch,
 body.mode-groundwater .toolbar-divider-calendar,
-body.mode-groundwater .status-badge {
+body.mode-groundwater .status-badge,
+body.mode-darts .toolbar-nav,
+body.mode-darts .view-switch,
+body.mode-darts .toolbar-divider-calendar,
+body.mode-darts .status-badge {
   display: none;
 }
 
@@ -1642,6 +1646,190 @@ body.mode-groundwater .status-badge {
   border: 1px solid var(--chip-border);
   /* Very short events stay readable regardless of the auto-zoom level. */
   min-height: 24px;
+}
+
+/* -- darts tip game (Darts-Tippspiel) ---------------------------------------- */
+
+.darts {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.darts-view {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The two Kicktipp links: big, plain tiles — the tips are entered there by
+   hand, so these are the view's main actions. */
+.darts-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.darts-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-strong);
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.darts-link-tip {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.darts-status-error,
+.darts-hint,
+.darts-empty {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.darts-status-error {
+  color: var(--warn-text);
+}
+
+.darts-empty {
+  padding: 32px 0;
+  font-size: var(--fs-lg);
+  text-align: center;
+}
+
+.darts-day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.darts-day-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-strong);
+}
+
+/* Matches of one day as cards; on the kiosk two or three side by side. */
+.darts-matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 12px;
+}
+
+.darts-match {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.darts-match-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.darts-match-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.darts-match-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.darts-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-strong);
+}
+
+.darts-players {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  font-size: var(--fs-lg);
+  overflow-wrap: anywhere;
+}
+
+/* The backed player stands out, the other one recedes. */
+.darts-player-winner {
+  font-weight: var(--fw-strong);
+  color: var(--accent);
+}
+
+.darts-player-loser {
+  color: var(--text-muted);
+}
+
+.darts-versus {
+  color: var(--text-muted);
+}
+
+.darts-tip {
+  flex: 0 0 auto;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.darts-tip-pending {
+  font-size: var(--fs-sm);
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.darts-summary {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.darts-error {
+  padding: 16px 20px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-radius: var(--radius);
+}
+
+.darts-error-title {
+  margin: 0 0 4px;
+  font-weight: var(--fw-strong);
+}
+
+.darts-error-message {
+  margin: 0;
 }
 
 /* -- narrow layout (HA ingress side panel) ---------------------------------- */

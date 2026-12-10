@@ -41,6 +41,11 @@ test("roundtrip: month view with weather mode (Etappe 35)", () => {
   assert.equal(restored.anchor.getTime(), new Date(2026, 6, 21).getTime());
 });
 
+test("roundtrip: darts tip game mode survives a reload", () => {
+  const state = { view: "month", anchor: new Date(2026, 11, 11), mode: "darts" };
+  assert.equal(roundtrip(state).mode, "darts");
+});
+
 test("serialize: anchor is stored as a plain ISO date", () => {
   const raw = serializeViewState({
     view: "week",

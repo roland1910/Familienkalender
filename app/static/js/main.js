@@ -9,6 +9,7 @@ import {
   fetchTags,
 } from "./api.js";
 import { createConfigRetry } from "./config-retry.js";
+import { startDartsView, stopDartsView } from "./darts-view.js";
 import {
   addDays,
   addMonths,
@@ -68,6 +69,7 @@ function periodTitle() {
   if (state.mode === "power") return "Strom";
   if (state.mode === "weather") return "Wetter";
   if (state.mode === "groundwater") return "Grundwasser";
+  if (state.mode === "darts") return "Darts-Tippspiel";
   if (state.view === "month") {
     return `${MONTH_NAMES[state.anchor.getMonth()]} ${state.anchor.getFullYear()}`;
   }
@@ -212,7 +214,7 @@ function switchView(view) {
   refresh();
 }
 
-// The four top-level modes and the DOM they own: the toggle button, the
+// The five top-level modes and the DOM they own: the toggle button, the
 // section shown, and the body class that hides the calendar-only toolbar
 // controls via CSS.
 const MODES = [
@@ -225,6 +227,7 @@ const MODES = [
     section: "groundwater",
     bodyClass: "mode-groundwater",
   },
+  { mode: "darts", button: "btn-mode-darts", section: "darts", bodyClass: "mode-darts" },
 ];
 
 function switchMode(mode) {
@@ -245,6 +248,8 @@ function switchMode(mode) {
   else stopWeatherView();
   if (mode === "groundwater") startGroundwaterView(document.getElementById("groundwater"));
   else stopGroundwaterView();
+  if (mode === "darts") startDartsView(document.getElementById("darts"));
+  else stopDartsView();
   if (mode === "calendar") refresh();
   render();
 }
@@ -508,6 +513,7 @@ async function init() {
   document
     .getElementById("btn-mode-groundwater")
     .addEventListener("click", () => switchMode("groundwater"));
+  document.getElementById("btn-mode-darts").addEventListener("click", () => switchMode("darts"));
   attachSwipe(document.getElementById("calendar"), {
     onSwipeLeft: () => navigate(1),
     onSwipeRight: () => navigate(-1),

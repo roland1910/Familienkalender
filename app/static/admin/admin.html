@@ -367,6 +367,51 @@
         <p id="birthday-message" class="message" hidden></p>
       </section>
 
+      <section class="admin-section" aria-labelledby="darts-heading">
+        <h2 id="darts-heading">Darts-Tippspiel</h2>
+        <p>Analysiert die Spiele der Darts-WM f&uuml;r die Kicktipp-Runde und
+          schl&auml;gt je Spiel ein Satzergebnis vor. Die Tipps erscheinen im
+          Kalender unter &#8222;Tippspiel&#8220;.</p>
+        <p class="hint">Die Tipps werden mit Claude Opus 5.5 erstellt und per
+          Push gemeldet. Eintragen musst du sie selbst bei Kicktipp &#8211; die
+          Anmeldung dort ist gegen Programme gesch&uuml;tzt.</p>
+        <div class="form-grid">
+          <label for="darts-group">Kicktipp-Gruppe</label>
+          <input id="darts-group" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="menzing-spickers">
+          <label for="darts-notify">Push-Dienst</label>
+          <input id="darts-notify" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="notify.iphone">
+          <label for="darts-api-key">Anthropic-API-Key</label>
+          <input id="darts-api-key" type="password" autocomplete="new-password"
+                 spellcheck="false" placeholder="nicht gesetzt">
+        </div>
+        <p class="hint">Der API-Key wird nie angezeigt. Ein leeres Feld beh&auml;lt
+          den gespeicherten Key.</p>
+        <div class="button-row">
+          <button id="btn-darts-save" class="action-button" type="button">
+            Speichern
+          </button>
+          <button id="btn-darts-clear-key" class="action-button subtle" type="button" hidden>
+            Key entfernen
+          </button>
+        </div>
+        <button id="btn-darts-toggle" class="busy-sync-toggle" type="button"
+                aria-pressed="false">
+          Analyse ist AUS &#8211; einschalten
+        </button>
+        <div class="button-row">
+          <button id="btn-darts-run" class="action-button subtle" type="button">
+            Jetzt analysieren
+          </button>
+          <button id="btn-darts-test-push" class="action-button subtle" type="button">
+            Test-Push senden
+          </button>
+        </div>
+        <p id="darts-status" class="message" hidden></p>
+        <p id="darts-message" class="message" hidden></p>
+      </section>
+
       <section class="admin-section" aria-labelledby="feed-heading">
         <h2 id="feed-heading">Kalender-Abo</h2>
         <p>Abonnierbarer Kalender &#8222;Familie &#8211; Roland&#8220;: alle

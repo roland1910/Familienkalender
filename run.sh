@@ -38,6 +38,10 @@ export SLIDESHOW_SCAN=1
 # fire real requests at the Bayerisches Landesamt für Umwelt).
 export GROUNDWATER_REFRESH=1
 
+# Enable the darts tip assistant loop (Claude analyses + HA push; gated in
+# app/main.py so tests and dev servers never call the Claude API).
+export DARTS_TIPS=1
+
 # The staged, app-readable copies uvicorn actually loads.
 STAGE_DIR=/run/familienkalender-ssl
 export SSL_CERTFILE="${STAGE_DIR}/fullchain.pem"

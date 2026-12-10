@@ -34,6 +34,7 @@ FORBIDDEN_WORDS = [
     "Strom",
     "Wetter",
     "Grundwasser",
+    "Tippspiel",
     "Auto",
     "Hell",
     "Dunkel",
@@ -46,6 +47,7 @@ ICON_BUTTONS = [
     "#btn-mode-power",
     "#btn-mode-weather",
     "#btn-mode-groundwater",
+    "#btn-mode-darts",
     "#btn-theme",
     "#btn-screensaver",
     "#btn-slideshow-now",
@@ -68,6 +70,7 @@ def test_mode_buttons_are_icon_only_and_highlight_the_active_one(
         "#btn-mode-power",
         "#btn-mode-weather",
         "#btn-mode-groundwater",
+        "#btn-mode-darts",
     ]:
         text = page.locator(selector).inner_text()
         assert not any(ch.isalpha() for ch in text), (selector, text)
@@ -79,6 +82,7 @@ def test_mode_buttons_are_icon_only_and_highlight_the_active_one(
     expect(page.locator("#btn-mode-groundwater")).to_have_attribute(
         "aria-label", "Grundwasser"
     )
+    expect(page.locator("#btn-mode-darts")).to_have_attribute("aria-label", "Tippspiel")
 
     # The active option is marked for sighted users (class -> accent fill)
     # and for assistive technology (aria-pressed).
@@ -171,6 +175,7 @@ def test_control_bar_holds_every_control_stacked(page: Page, server_url: str) ->
         "#btn-mode-power",
         "#btn-mode-weather",
         "#btn-mode-groundwater",
+        "#btn-mode-darts",
         "#btn-theme",
         "#btn-screensaver",
         "#btn-slideshow-now",
@@ -356,6 +361,7 @@ def test_dark_mode_controls_stay_dark_not_white(page: Page, server_url: str) -> 
     for selector in [
         "#btn-mode-power",
         "#btn-mode-groundwater",
+        "#btn-mode-darts",
         "#btn-theme",
         "#btn-screensaver",
     ]:
@@ -369,8 +375,8 @@ def test_header_controls_stay_touch_sized_on_kiosk_and_phone(
     selectors = [
         "#btn-prev", "#btn-today", "#btn-next", "#btn-month", "#btn-week",
         "#btn-mode-calendar", "#btn-mode-power", "#btn-mode-weather",
-        "#btn-mode-groundwater", "#btn-theme", "#btn-screensaver",
-        "#btn-slideshow-now",
+        "#btn-mode-groundwater", "#btn-mode-darts", "#btn-theme",
+        "#btn-screensaver", "#btn-slideshow-now",
     ]
     for width, height in ((1920, 1080), (390, 844)):
         page.set_viewport_size({"width": width, "height": height})

@@ -130,6 +130,14 @@ const ICONS = {
     },
     stroked("path", { d: "M7.2 15.5q2.4 -2.2 4.8 0t4.8 0" }),
   ],
+  // Darts tip game: a dartboard — two concentric rings and a solid bull.
+  // Rings rather than a filled disc so it does not read as the solid sun
+  // of the light theme two buttons further down.
+  target: [
+    { tag: "circle", attrs: { ...STROKE, cx: 12, cy: 12, r: 9.2, "stroke-width": 2.2 } },
+    { tag: "circle", attrs: { ...STROKE, cx: 12, cy: 12, r: 5.4, "stroke-width": 2.2 } },
+    filled("circle", { cx: 12, cy: 12, r: 2 }),
+  ],
   // Theme "auto": a circle with one half filled (light/dark side by side).
   "theme-auto": [
     stroked("circle", { cx: 12, cy: 12, r: 8.5 }),

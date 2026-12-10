@@ -24,3 +24,9 @@ class TestRunShContracts:
         list is only ever refreshed when someone opens the view."""
         content = RUN_SH.read_text(encoding="utf-8")
         assert "export GROUNDWATER_REFRESH=1" in content
+
+    def test_exports_darts_tips_flag(self):
+        """The darts tip loop (app/main.py: periodic_darts_tips) only runs with
+        DARTS_TIPS=1 — without it no match is ever analysed or pushed."""
+        content = RUN_SH.read_text(encoding="utf-8")
+        assert "export DARTS_TIPS=1" in content

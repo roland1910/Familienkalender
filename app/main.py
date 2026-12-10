@@ -16,6 +16,10 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from app import sync as sync_module
 from app.admin import router as admin_router
 from app.auth import is_admin_request
+from app.darts_tips import admin_router as darts_admin_router
+from app.darts_tips import periodic_darts_tips
+from app.darts_tips import periodic_enabled as darts_enabled
+from app.darts_tips import router as darts_router
 from app.filtering import filter_events
 from app.groundwater import router as groundwater_router
 from app.models import LOCAL_TZ, StoredEvent
@@ -273,6 +277,8 @@ async def lifespan(_app: FastAPI):
         )
     if _photo_scan_enabled():
         tasks.append(asyncio.create_task(periodic_photo_scan()))
+    if darts_enabled():
+        tasks.append(asyncio.create_task(periodic_darts_tips(get_storage())))
     try:
         yield
     finally:
@@ -289,6 +295,8 @@ app.include_router(tags_router)
 app.include_router(power_router)
 app.include_router(weather_router)
 app.include_router(groundwater_router)
+app.include_router(darts_router)
+app.include_router(darts_admin_router)
 app.include_router(slideshow_router)
 app.include_router(slideshow_admin_router)
 app.include_router(transit_router)

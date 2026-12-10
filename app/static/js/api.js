@@ -241,3 +241,20 @@ export async function fetchDepartures() {
   }
   return response.json();
 }
+
+// Darts tip game: matches with Claude's set-score tips. The backend sends a
+// German detail on failure; the view shows it and keeps its last list.
+export async function fetchDarts() {
+  const response = await fetch("api/darts");
+  if (!response.ok) {
+    let detail = `Tippspiel laden fehlgeschlagen: HTTP ${response.status}`;
+    try {
+      const payload = await response.json();
+      if (typeof payload.detail === "string") detail = payload.detail;
+    } catch {
+      // keep the generic message
+    }
+    throw new Error(detail);
+  }
+  return response.json();
+}

@@ -49,6 +49,9 @@
       <section id="groundwater" class="groundwater" hidden aria-label="Grundwasser">
         <p class="loading">Lädt&hellip;</p>
       </section>
+      <section id="darts" class="darts" hidden aria-label="Tippspiel">
+        <p class="loading">Lädt&hellip;</p>
+      </section>
     </div>
     <header class="toolbar">
       <!-- Gruppe 1: Blättern (nur im Kalender-Modus sichtbar). Die Chevrons
@@ -105,6 +108,13 @@
           <button id="btn-mode-groundwater" class="mode-button" type="button"
                   aria-pressed="false" aria-label="Grundwasser" title="Grundwasser">
             <span class="btn-icon" data-icon="water" aria-hidden="true"></span>
+          </button>
+          <!-- Darts-Tippspiel (Kicktipp-Runde zur PDC-WM): Dartscheibe aus
+               zwei Ringen und Bull — Ringe statt Scheibe, damit sie nicht
+               wie die gefuellte Sonne des Hell-Themes aussieht. -->
+          <button id="btn-mode-darts" class="mode-button" type="button"
+                  aria-pressed="false" aria-label="Tippspiel" title="Tippspiel">
+            <span class="btn-icon" data-icon="target" aria-hidden="true"></span>
           </button>
         </div>
         <span class="toolbar-divider" aria-hidden="true"></span>

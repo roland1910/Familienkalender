@@ -442,3 +442,30 @@ class ReadingCoverage(NamedTuple):
     count: int
     oldest: str
     newest: str
+
+
+@dataclass(frozen=True, slots=True)
+class DartsMatch:
+    """One PDC World Championship match of the darts tip assistant.
+
+    ``key`` is the local (Europe/Berlin) date plus both normalised player
+    names in sorted order (``app.darts_tips.match_key``), so a fixture list
+    that lists the pairing the other way round still finds the same row.
+    ``start`` is the start of the SESSION the match is played in (aware,
+    UTC): Kicktipp locks a tip at kick-off, and a session start is never
+    later than the match itself, so reminders based on it are never late.
+    The tip is stored as sets of player1 : player2.
+    """
+
+    key: str
+    start: datetime
+    round_name: str
+    player1: str
+    player2: str
+    sets_to_win: int
+    tip_p1: int | None = None
+    tip_p2: int | None = None
+    summary: str | None = None
+    analysed_at: datetime | None = None
+    notified_at: datetime | None = None
+    reminded_at: datetime | None = None

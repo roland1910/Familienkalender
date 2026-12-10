@@ -14,3 +14,5 @@ recurring-ical-events==3.8.2
 websockets==16.0
 # zoneinfo data for Europe/Berlin (Alpine base image has no system tzdata)
 tzdata==2026.2
+# Claude API client for the darts tip analysis (app/darts_tips.py)
+anthropic==2.20.0
